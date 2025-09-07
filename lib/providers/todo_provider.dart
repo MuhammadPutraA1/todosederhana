@@ -1,34 +1,25 @@
 import 'package:flutter/material.dart';
-
-class Todo {
-  String title;
-  bool isDone;
-
-  Todo({
-    required this.title,
-    this.isDone = false,
-  });
-}
+import '../models/task.dart';
 
 class TodoProvider extends ChangeNotifier {
-  final List<Todo> _todos = [];
+  final List<Task> _tasks = [];
 
-  List<Todo> get todos => _todos;
+  List<Task> get tasks => _tasks;
 
-  void addTask(String task) {
-    if (task.isNotEmpty) {
-      _todos.add(Todo(title: task));
+  void addTask(String title) {
+    if (title.isNotEmpty) {
+      _tasks.add(Task(title: title));
       notifyListeners();
     }
   }
 
   void toggleTask(int index) {
-    _todos[index].isDone = !_todos[index].isDone;
+    _tasks[index].isDone = !_tasks[index].isDone;
     notifyListeners();
   }
 
   void removeTask(int index) {
-    _todos.removeAt(index);
+    _tasks.removeAt(index);
     notifyListeners();
   }
 }

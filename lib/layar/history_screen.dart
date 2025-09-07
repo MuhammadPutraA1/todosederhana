@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/todo_provider.dart';
+import '../models/task.dart';
 
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});
@@ -9,8 +10,7 @@ class HistoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final todoProvider = Provider.of<TodoProvider>(context);
 
-    // hanya tampilkan task yang sudah selesai
-    final doneTasks = todoProvider.todos.where((t) => t.isDone).toList();
+    final doneTasks = todoProvider.tasks.where((t) => t.isDone).toList();
 
     return Scaffold(
       appBar: AppBar(title: const Text("Riwayat (Selesai)")),
@@ -19,9 +19,10 @@ class HistoryScreen extends StatelessWidget {
           : ListView.builder(
               itemCount: doneTasks.length,
               itemBuilder: (context, index) {
+                final Task task = doneTasks[index];
                 return ListTile(
                   title: Text(
-                    doneTasks[index].title,
+                    task.title,
                     style: const TextStyle(
                       decoration: TextDecoration.lineThrough,
                     ),

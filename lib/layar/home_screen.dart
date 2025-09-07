@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/todo_provider.dart';
+import '../models/task.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -30,7 +31,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: Column(
         children: [
-          // buat tambah tugas
+          // untuk tambah tugas
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Row(
@@ -56,9 +57,9 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-        
+          
           Expanded(
-            child: todoProvider.todos.isEmpty
+            child: todoProvider.tasks.isEmpty
                 ? const Center(
                     child: Text(
                       "Belum ada tugas",
@@ -66,9 +67,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   )
                 : ListView.builder(
-                    itemCount: todoProvider.todos.length,
+                    itemCount: todoProvider.tasks.length,
                     itemBuilder: (context, index) {
-                      final todo = todoProvider.todos[index];
+                      final Task todo = todoProvider.tasks[index];
                       return ListTile(
                         leading: Checkbox(
                           value: todo.isDone,
